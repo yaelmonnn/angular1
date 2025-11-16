@@ -1,0 +1,173 @@
+<div class="container">
+  <!-- Título con interpolación -->
+  <div class="row mb-4">
+    <div class="col">
+      <h2 class="text-center">Catálogo de {{ storeName }}</h2>
+      <p class="text-center text-muted">
+        Total de productos: <span class="badge bg-primary">{{ totalProducts }}</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Formulario para agregar productos -->
+  <div class="card mb-4 shadow">
+    <div class="card-header bg-success text-white">
+      <h4 class="mb-0">
+        <i class="bi bi-plus-circle"></i> Agregar Nuevo Producto
+      </h4>
+    </div>
+    <div class="card-body">
+      <!-- Formulario con variables de plantilla (#) -->
+      <form #productForm>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Nombre del Producto:</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              #productName
+              placeholder="Ej: iPhone 15 Pro"
+              required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Categoría:</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              #productCategory
+              placeholder="Ej: Smartphones"
+              required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Descripción:</label>
+          <textarea 
+            class="form-control" 
+            #productDescription
+            rows="3"
+            placeholder="Describe el producto..."
+            required></textarea>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Precio ($):</label>
+            <input 
+              type="number" 
+              class="form-control" 
+              #productPrice
+              step="0.01"
+              min="0"
+              placeholder="0.00"
+              required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Stock:</label>
+            <input 
+              type="number" 
+              class="form-control" 
+              #productStock
+              min="0"
+              placeholder="0"
+              required>
+          </div>
+        </div>
+
+        <!-- Botón de submit con evento (click) -->
+        <button 
+          type="button"
+          class="btn btn-success btn-lg w-100"
+          (click)="addProduct(productName, productDescription, productPrice, productCategory, productStock)">
+          <i class="bi bi-check-circle"></i> Agregar Producto
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Listado con UL/LI y ngFor -->
+  <div class="card mb-4 shadow">
+    <div class="card-header bg-info text-white">
+      <h4 class="mb-0">Lista Simple de Productos</h4>
+    </div>
+    <div class="card-body">
+      <ul class="list-group">
+        <!-- Directiva *ngFor para iterar -->
+        <li 
+          *ngFor="let product of products" 
+          class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ product.name }}</strong>
+            <br>
+            <small class="text-muted">{{ product.category }} - ${{ product.price }}</small>
+          </div>
+          <span 
+            class="badge rounded-pill"
+            [ngClass]="product.stock > 0 ? 'bg-success' : 'bg-danger'">
+            Stock: {{ product.stock }}
+          </span>
+        </li>
+      </ul>
+      
+      <!-- Mensaje si no hay productos -->
+      <div *ngIf="products.length === 0" class="alert alert-warning mt-3">
+        No hay productos en el catálogo. ¡Agrega el primero!
+      </div>
+    </div>
+  </div>
+
+  <!-- Tarjetas de productos con componente reutilizable -->
+  <div class="row mb-4">
+    <div class="col-12 mb-3">
+      <h3 class="text-center">Vista en Tarjetas</h3>
+    </div>
+    
+    <!-- Uso de *ngFor con componente hijo -->
+    <app-product-card 
+      *ngFor="let product of products" 
+      [product]="product">
+    </app-product-card>
+  </div>
+
+  <!-- Tabla adicional con Bootstrap -->
+  <div class="card shadow">
+    <div class="card-header bg-dark text-white">
+      <h4 class="mb-0">Vista de Tabla</h4>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-striped table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Stock</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- *ngFor en tabla -->
+            <tr *ngFor="let product of products">
+              <td>{{ product.id }}</td>
+              <td><strong>{{ product.name }}</strong></td>
+              <td>{{ product.description }}</td>
+              <td><span class="badge bg-secondary">{{ product.category }}</span></td>
+              <td>${{ product.price }}</td>
+              <td>
+                <span 
+                  class="badge"
+                  [ngClass]="product.stock > 0 ? 'bg-success' : 'bg-danger'">
+                  {{ product.stock }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+/* Cambiar de esto: */
+/* @import '~bootstrap/dist/css/bootstrap.min.css'; */
+
+/* A esto: */
+@import '../node_modules/bootstrap/dist/css/bootstrap.min.css';
+
+/* Estilos globales personalizados */
+body {
+  padding: 20px;
+  background-color: #f8f9fa;
+}
+
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}

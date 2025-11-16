@@ -1,0 +1,22 @@
+<!-- Card con estilos de Bootstrap -->
+<div class="card h-100 shadow-sm hover-card">
+  <div class="card-body">
+    <h5 class="card-title text-primary">{{ product.name }}</h5>
+    <h6 class="card-subtitle mb-2 text-muted">{{ product.category }}</h6>
+    <p class="card-text">{{ product.description }}</p>
+    
+    <ul class="list-unstyled">
+      <li><strong>Precio:</strong> ${{ product.price }}</li>
+      <li><strong>Stock:</strong> {{ product.stock }} unidades</li>
+      <li><strong>ID:</strong> #{{ product.id }}</li>
+    </ul>
+  </div>
+  
+  <div class="card-footer bg-transparent">
+    <span 
+      class="badge"
+      [ngClass]="product.stock > 0 ? 'bg-success' : 'bg-danger'">
+      {{ product.stock > 0 ? 'Disponible' : 'Sin stock' }}
+    </span>
+  </div>
+</div>

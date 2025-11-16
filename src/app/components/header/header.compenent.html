@@ -1,0 +1,15 @@
+<!-- Uso de Bootstrap y sintaxis de interpolación {{ }} -->
+<header class="bg-primary text-white p-4 rounded shadow">
+  <div class="container">
+    <h1 class="display-4">{{ appTitle }}</h1>
+    <p class="lead">{{ appDescription }}</p>
+    <p class="mb-0">
+      <small>© {{ currentYear }} - Desarrollado con Angular</small>
+    </p>
+    <button 
+      class="btn btn-light mt-3" 
+      (click)="toggleHighlight()">
+      Cambiar Estilo Header
+    </button>
+  </div>
+</header>
